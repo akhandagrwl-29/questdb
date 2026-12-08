@@ -444,6 +444,18 @@ public class DateFormatCompilerTest {
     }
 
     @Test
+    public void testFormatWeekdayWithDayOfYearAndWeek() {
+        assertFormat("Sun Sunday 1 7 2 2", "E EE u D W w", "2024-01-07T12:00:00.000Z");
+        assertFormat("Sun Sunday 1 91 5 14", "E EE u D W w", "2024-03-31T12:00:00.000Z");
+        assertFormat("Thu Thursday 5 103 2 15", "E EE u D W w", "2017-04-13T00:00:00.000Z");
+        assertFormat("14 5 91 1 Sunday Sun", "w W D u EE E", "2024-03-31T12:00:00.000Z");
+        assertFormat("Sunday 91", "EE D", "2024-03-31T12:00:00.000Z");
+        assertFormat("Sun 14", "E w", "2024-03-31T12:00:00.000Z");
+        assertFormat("1 5", "u W", "2024-03-31T12:00:00.000Z");
+        assertFormat("91 5 14", "D W w", "2024-03-31T12:00:00.000Z");
+    }
+
+    @Test
     public void testFormatYearFourDigits() {
         assertFormat("09, 2017", "dd, yyyy", "2017-04-09T00:00:00.000Z");
         assertFormat("2017", "yyyy", "2017-04-09T00:00:00.000Z");

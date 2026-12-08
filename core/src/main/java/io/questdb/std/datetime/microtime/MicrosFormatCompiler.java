@@ -704,15 +704,15 @@ public class MicrosFormatCompiler {
         }
 
         if (invokeConvertMillis(formatAttributes, FA_DAY_OF_WEEK, getDayOfWeekIndex, index)) {
-            fmtAttributeIndex[FA_DAY_OF_WEEK] = index;
+            fmtAttributeIndex[FA_DAY_OF_WEEK] = index++;
         }
 
         if (invokeConvertMillis(formatAttributes, FA_DAY_OF_YEAR, getDayOfYearIndex, index)) {
-            fmtAttributeIndex[FA_DAY_OF_YEAR] = index;
+            fmtAttributeIndex[FA_DAY_OF_YEAR] = index++;
         }
 
         if (invokeConvertMillis(formatAttributes, FA_ISO_WEEK_OF_YEAR, getWeekIndex, index)) {
-            fmtAttributeIndex[FA_ISO_WEEK_OF_YEAR] = index;
+            fmtAttributeIndex[FA_ISO_WEEK_OF_YEAR] = index++;
         }
 
         if (invokeConvertMillis(formatAttributes, FA_WEEK_OF_YEAR, getWeekOfYearIndex, index)) {

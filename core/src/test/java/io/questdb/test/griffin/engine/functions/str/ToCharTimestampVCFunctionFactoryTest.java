@@ -50,6 +50,12 @@ public class ToCharTimestampVCFunctionFactoryTest extends AbstractFunctionFactor
                 "dd/MM/yyyy hh:mm:ss").andAssert("10/03/2018 11:03:33");
     }
 
+    @Test
+    public void testWeekdayWithDayOfYearAndWeek() throws SqlException, NumericException {
+        call(MicrosFormatUtils.parseTimestamp("2024-03-31T12:00:00.000Z"),
+                "E EE u D w ww").andAssert("Sun Sunday 1 91 14 13");
+    }
+
     @Override
     protected FunctionFactory getFunctionFactory() {
         return new ToStrTimestampFunctionFactory();

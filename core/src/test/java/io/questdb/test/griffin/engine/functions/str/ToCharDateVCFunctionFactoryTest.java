@@ -50,6 +50,12 @@ public class ToCharDateVCFunctionFactoryTest extends AbstractFunctionFactoryTest
                 "dd/MM/yyyy hh:mm:ss").andAssert("10/03/2018 11:03:33");
     }
 
+    @Test
+    public void testWeekdayWithDayOfYearAndWeek() throws SqlException, NumericException {
+        call(DateFormatUtils.parseUTCDate("2024-03-31T12:00:00.000Z"),
+                "E EE u D W w").andAssert("Sun Sunday 1 91 5 14");
+    }
+
     @Override
     protected FunctionFactory getFunctionFactory() {
         return new ToStrDateFunctionFactory();

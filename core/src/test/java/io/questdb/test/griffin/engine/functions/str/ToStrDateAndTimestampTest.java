@@ -115,4 +115,24 @@ public class ToStrDateAndTimestampTest extends AbstractCairoTest {
             }
         }
     }
+
+    @Test
+    public void testWeekdayWithDayOfYearAndWeek() throws Exception {
+        assertMemoryLeak(() -> {
+            execute("CREATE TABLE t (ts TIMESTAMP, d DATE) TIMESTAMP(ts) PARTITION BY DAY");
+            execute("""
+                    INSERT INTO t VALUES
+                        ('2024-01-07T12:00:00.000Z', '2024-01-07T12:00:00.000Z'),
+                        ('2024-03-31T12:00:00.000Z', '2024-03-31T12:00:00.000Z')
+                    """);
+            assertQuery("SELECT to_str(ts, 'E EE u D w ww') ts_str, to_str(d, 'E EE u D W w') d_str FROM t")
+                    .noLeakCheck()
+                    .expectSize()
+                    .returns("""
+                            ts_str\td_str
+                            Sun Sunday 1 7 2 01\tSun Sunday 1 7 2 2
+                            Sun Sunday 1 91 14 13\tSun Sunday 1 91 5 14
+                            """);
+        });
+    }
 }

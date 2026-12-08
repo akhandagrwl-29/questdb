@@ -600,14 +600,14 @@ public class DateFormatCompiler {
         }
 
         if (invokeConvertMillis(formatAttributes, FA_DAY_OF_WEEK, getDayOfWeekIndex, index)) {
-            fmtAttributeIndex[FA_DAY_OF_WEEK] = index;
+            fmtAttributeIndex[FA_DAY_OF_WEEK] = index++;
         }
 
         if (invokeConvertMillis(formatAttributes, FA_DAY_OF_YEAR, getDayOfYearIndex, index)) {
-            fmtAttributeIndex[FA_DAY_OF_YEAR] = index;
+            fmtAttributeIndex[FA_DAY_OF_YEAR] = index++;
         }
         if (invokeConvertMillis(formatAttributes, FA_WEEK_OF_MONTH, getWeekOfMonthIndex, index)) {
-            fmtAttributeIndex[FA_WEEK_OF_MONTH] = index;
+            fmtAttributeIndex[FA_WEEK_OF_MONTH] = index++;
         }
         if (invokeConvertMillis(formatAttributes, FA_WEEK_OF_YEAR, getWeekOfYearIndex, index)) {
             fmtAttributeIndex[FA_WEEK_OF_YEAR] = index;

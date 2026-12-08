@@ -562,6 +562,18 @@ public class TimestampFormatCompilerTest {
     }
 
     @Test
+    public void testFormatWeekdayWithDayOfYearAndWeek() {
+        assertFormat("Sun Sunday 1 7 2 01", "E EE u D w ww", "2024-01-07T12:00:00.000Z");
+        assertFormat("Sun Sunday 1 91 14 13", "E EE u D w ww", "2024-03-31T12:00:00.000Z");
+        assertFormat("Thu Thursday 5 103 15 15", "E EE u D w ww", "2017-04-13T00:00:00.000Z");
+        assertFormat("13 14 91 1 Sunday Sun", "ww w D u EE E", "2024-03-31T12:00:00.000Z");
+        assertFormat("Sunday 91", "EE D", "2024-03-31T12:00:00.000Z");
+        assertFormat("Sun 14", "E w", "2024-03-31T12:00:00.000Z");
+        assertFormat("1 13", "u ww", "2024-03-31T12:00:00.000Z");
+        assertFormat("91 14 13", "D w ww", "2024-03-31T12:00:00.000Z");
+    }
+
+    @Test
     public void testFormatYearFourDigits() {
         assertFormat("09, 2017", "dd, yyyy", "2017-04-09T00:00:00.000Z");
         assertFormat("2017", "yyyy", "2017-04-09T00:00:00.000Z");
